@@ -4,6 +4,7 @@ import requests
 from telethon import events
 from collectors.telegram_listener import list_monitored_dialogs
 from collectors.tor_collector import get_active_onion_targets
+from core.apt_ttps import build_apt_profile_report, build_single_apt_dossier
 from core.bot_panel import bot_edit_dm, bot_send_dm, bot_send_dm_file, send_dm_control_panel, send_dm_force_reply, send_group_launcher_card
 from core.daily_digest import SOURCE_FRIENDLY, TZ_LABEL, TZ_OFFSET, build_digest_message
 from core.enricher import OPENSEARCH_BASE, OPENSEARCH_INDEX
@@ -25,6 +26,9 @@ BOT_MENU_COMMANDS = [
     {"command": "search", "description": "Search OpenSearch alerts, actors & IOCs"},
     {"command": "alerts", "description": "Latest primary-scope attacks & leaks"},
     {"command": "sector", "description": "Latest sector attacks & leaks"},
+    {"command": "primary_apt", "description": "Top active primary-scope APTs & TTPs (MITRE + MISP)"},
+    {"command": "sector_apt", "description": "Top active sector APTs & TTPs (MITRE + MISP)"},
+    {"command": "apt", "description": "MITRE/MISP kill-chain dossier for any APT, malware, or Txxxx"},
     {"command": "iocs", "description": "Export CSV & SIEM blocklist ZIP (7d)"},
     {"command": "watch", "description": "Show custom priority watchlist"},
     {"command": "watch_add", "description": "Add domain or keyword to watchlist"},
@@ -108,6 +112,14 @@ async def execute_dm_command(tg_client, user_id: int, cmd: str, arg: str) -> boo
         if cmd == "/brief":
             d = await list_monitored_dialogs(tg_client)
             return (await asyncio.to_thread(bot_send_dm, user_id, await asyncio.to_thread(build_digest_message, len(d), len(get_active_onion_targets()))))[0]
+        if cmd == "/primary_apt":
+            return (await asyncio.to_thread(bot_send_dm, user_id, await asyncio.to_thread(build_apt_profile_report, "primary", 90)))[0]
+        if cmd == "/sector_apt":
+            return (await asyncio.to_thread(bot_send_dm, user_id, await asyncio.to_thread(build_apt_profile_report, "sector", 90)))[0]
+        if cmd in ("/apt", "/mitre"):
+            if not arg:
+                return await asyncio.to_thread(send_dm_force_reply, user_id, "/apt")
+            return (await asyncio.to_thread(bot_send_dm, user_id, await asyncio.to_thread(build_single_apt_dossier, arg)))[0]
         if cmd == "/alerts":
             docs, _ = await asyncio.to_thread(_query_latest, "is_primary_target", 5)
             return (await asyncio.to_thread(bot_send_dm, user_id, _format_hits("\U0001F6A8 **LATEST PRIMARY ALERTS**", docs)))[0]

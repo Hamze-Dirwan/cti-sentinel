@@ -1,6 +1,7 @@
 import asyncio, os
 from telethon import functions
 from telethon.errors import FloodWaitError
+from core.apt_ttps import get_apt_ttps_line
 from core.brief_generator import generate_incident_brief
 
 ALERT_GROUP_ID = int(os.getenv("ALERT_GROUP_ID", "0"))
@@ -41,7 +42,7 @@ def _format_alert_card(doc: dict, banner: str) -> str:
         f"{banner} | `{doc.get('severity', 'Medium')}` | `{doc.get('attack_type', 'Other')}`\n"
         f"{cw_line}{ent_line}**Actor:** {doc.get('threat_actor', 'Unknown')}\n**Sector:** {doc.get('target_sector', 'Unknown')}\n"
         f"**Source:** `{doc.get('source_type')}` - {doc.get('source_name')} (`{doc.get('source_language', '?')}`)\n\n"
-        f"**Summary:** {doc.get('summary_en', 'N/A')}\n\n**IOCs:** `{iocs}`\n**Ref:** {doc.get('source_url', 'N/A')}"
+        f"**Summary:** {doc.get('summary_en', 'N/A')}\n\n**IOCs:** `{iocs}`{get_apt_ttps_line(doc)}\n**Ref:** {doc.get('source_url', 'N/A')}"
     )[:4000]
 
 async def _send_brief_reply(client, doc: dict, reply_to_id: int | None, artifact_name: str = ""):

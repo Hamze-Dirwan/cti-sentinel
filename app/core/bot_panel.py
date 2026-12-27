@@ -14,12 +14,14 @@ _DM_PENDING: dict[int, tuple[str, float]] = {}
 DM_PANEL_KEYBOARD = {"inline_keyboard": [
     [{"text": "\U0001F6E1\ufe0f Status", "callback_data": "cmd:status"}, {"text": "\U0001F4CA 24h Brief", "callback_data": "cmd:brief"}],
     [{"text": "\U0001F6A8 Primary Alerts", "callback_data": "cmd:alerts"}, {"text": "\U0001F4E1 Sector Alerts", "callback_data": "cmd:sector"}],
+    [{"text": "\U0001F3AF Primary APTs", "callback_data": "cmd:primary_apt"}, {"text": "\U0001F4E1 Sector APTs", "callback_data": "cmd:sector_apt"}, {"text": "\U0001F52C APT Dossier...", "callback_data": "ask:apt"}],
     [{"text": "\U0001F4E6 IOCs ZIP (7d)", "callback_data": "cmd:iocs"}, {"text": "\U0001F3AF Watchlist", "callback_data": "cmd:watch"}],
     [{"text": "\U0001F50E Live Scan...", "callback_data": "ask:scan"}, {"text": "\U0001F50D Search...", "callback_data": "ask:search"}],
     [{"text": "\u2795 Watch Add...", "callback_data": "ask:watch_add"}, {"text": "\u2796 Watch Del...", "callback_data": "ask:watch_del"}],
     [{"text": "\U0001F4E1 Channels", "callback_data": "cmd:channels"}, {"text": "\u2753 Help", "callback_data": "cmd:help"}],
 ]}
 PROMPT_SPECS = {
+    "/apt": ("\U0001F52C <b>MITRE / MISP APT Dossier</b> — type any APT group, malware, or T-code (or <code>cancel</code>):", "e.g. APT29, LockBit, T1566.001"),
     "/scan": ("\U0001F50E <b>Live Scan</b> — type a domain, public IP, or CVE (or <code>cancel</code>):", "e.g. example-corp.com, 1.1.1.1, CVE-2024-0001"),
     "/search": ("\U0001F50D <b>Search OpenSearch</b> — type a keyword, actor, domain, or CVE:", "e.g. ransomware, CVE-2026"),
     "/watch_add": ("\U0001F3AF <b>Add to Watchlist</b> — type a domain or keyword to monitor:", "e.g. example-corp.com"),

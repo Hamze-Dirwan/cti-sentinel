@@ -6,6 +6,8 @@
   "primary_domains": ["example-corp.com"],
   "sector_name": "Telecom",
   "sector_entities": { "Example Telecom": ["example-telco", "example-telco.com"] },
+  "apt_primary_terms": ["United States"],
+  "apt_region_terms": ["North America", "Europe"],
   "sector_keywords": ["telecom", "telecommunications", "mobile operator", "isp", "5g core", "ss7"],
   "infostealer_watch_domains": [
     { "domain": "example-corp.com", "country": "US", "entity": "Example Corp", "is_primary": true, "sector": "Telecom" }

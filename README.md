@@ -51,6 +51,7 @@ flowchart LR
 * **BGP Hijack & RPKI Route Monitoring (`bgp_monitor.py`):** Polls RIPEstat every 10 minutes for ASN prefix withdrawals, RIS visibility drops, unauthorized origin ASNs, RPKI `invalid` states, and live DNS-to-ASN shifts.
 * **Hallucination-Proof Briefings (`brief_generator.py`):** Uses deterministic templates for numeric telemetry (BGP/RPKI and Hudson Rock infostealer deltas) and strictly grounded local LLM prompts for unstructured breach posts.
 * **Automated SIEM & Firewall Exports (`ioc_exporter.py`):** Generates daily ZIP packs containing analyst review CSVs, plain IP/domain/hash blocklists, CVE watchlists, and Wazuh/OSSEC-ready CDB `key:value` lists—while automatically excluding victim domains and shared cloud infrastructure.
+* **Live MITRE ATT&CK STIX 2.1 + MISP Galaxy Enrichment (pt_ttps.py):** Dynamically downloads and caches official Enterprise, Mobile, and ICS MITRE ATT&CK STIX 2.1 bundles cross-linked with MISP Threat Actor Galaxy (zero hardcoded APT tables)—automatically enriching alerts with kill-chain-balanced TTPs and powering on-demand /apt kill-chain dossiers.
 * **Private BotOps Control Plane (`bot_panel.py` / `vault_commands.py`):** Members-only private DM panel supporting `/scan` (concurrent live lookup across OpenSearch, Hudson Rock, `crt.sh`, `urlscan.io`, Shodan InternetDB/CVEDB, and ThreatFox), `/search`, `/watch_add`, `/brief`, and `/iocs` while keeping group alert topics noise-free.
 
 ---

@@ -13,6 +13,8 @@ DEFAULT_TARGETS = {
     "sector_name": "Enterprise",
     "sector_entities": {},
     "sector_keywords": [],
+    "apt_primary_terms": [],
+    "apt_region_terms": [],
     "infostealer_watch_domains": [],
     "brand_phishing_queries": [],
     "official_domains_allowlist": [],
