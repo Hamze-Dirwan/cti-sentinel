@@ -1,0 +1,57 @@
+services:
+  tor-proxy:
+    build: ./tor
+    container_name: cti-tor
+    restart: unless-stopped
+    networks: [cti-net]
+
+  opensearch:
+    image: opensearchproject/opensearch:3.10.1
+    container_name: cti-opensearch
+    environment:
+      - discovery.type=single-node
+      - DISABLE_INSTALL_DEMO_CONFIG=true
+      - DISABLE_SECURITY_PLUGIN=true
+      - "OPENSEARCH_JAVA_OPTS=-Xms512m -Xmx512m"
+    ulimits:
+      memlock: { soft: -1, hard: -1 }
+      nofile: { soft: 65536, hard: 65536 }
+    ports: ["127.0.0.1:9200:9200"]
+    volumes: ["opensearch-data:/usr/share/opensearch/data"]
+    restart: unless-stopped
+    networks: [cti-net]
+
+  dashboards:
+    image: opensearchproject/opensearch-dashboards:3.10.0
+    container_name: cti-dashboards
+    environment:
+      - 'OPENSEARCH_HOSTS=["http://opensearch:9200"]'
+      - DISABLE_SECURITY_DASHBOARDS_PLUGIN=true
+    ports: ["127.0.0.1:5601:5601"]
+    depends_on: [opensearch]
+    restart: unless-stopped
+    networks: [cti-net]
+
+  cti-engine:
+    build: ./app
+    container_name: cti-engine
+    env_file: [.env]
+    extra_hosts: ["host.docker.internal:host-gateway"]
+    environment:
+      - TOR_SOCKS_PROXY=socks5h://tor-proxy:9050
+      - DATA_DIR=/data
+      - QUARANTINE_DIR=/tmp/quarantine
+      - TARGETS_FILE=/config/targets.json
+    volumes:
+      - ./data:/data
+      - ./config:/config:ro
+    tmpfs: ["/tmp/quarantine:size=128M,mode=1777,noexec,nosuid,nodev"]
+    depends_on: [opensearch, tor-proxy]
+    restart: unless-stopped
+    networks: [cti-net]
+
+volumes:
+  opensearch-data:
+networks:
+  cti-net:
+    driver: bridge

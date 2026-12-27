@@ -1,0 +1,32 @@
+{
+  "organization_name": "Example Corp",
+  "primary_country_codes": [],
+  "region_country_codes": [],
+  "primary_keywords": ["example-corp", "examplecorp"],
+  "primary_domains": ["example-corp.com"],
+  "sector_name": "Telecom",
+  "sector_entities": { "Example Telecom": ["example-telco", "example-telco.com"] },
+  "sector_keywords": ["telecom", "telecommunications", "mobile operator", "isp", "5g core", "ss7"],
+  "infostealer_watch_domains": [
+    { "domain": "example-corp.com", "country": "US", "entity": "Example Corp", "is_primary": true, "sector": "Telecom" }
+  ],
+  "brand_phishing_queries": [
+    { "brand": "examplecorp", "country": "US", "entity": "Example Corp", "is_primary": true }
+  ],
+  "official_domains_allowlist": ["example-corp.com", "example-telco.com"],
+  "protected_tlds": [],
+  "bgp_asns": [{ "asn": 64512, "description": "RFC 5398 Example ASN", "entity": "Example Corp" }],
+  "bgp_prefixes": [{ "prefix": "203.0.113.0/24", "expected_asns": [64512], "entity": "Example Corp", "is_primary": true }],
+  "bgp_domains": [{ "domain": "example-corp.com", "entity": "Example Corp", "is_primary": true }],
+  "ioda_countries": [],
+  "rss_feeds": [
+    "https://feeds.feedburner.com/TheHackersNews",
+    "https://www.bleepingcomputer.com/feed/",
+    "https://therecord.media/feed",
+    "https://www.cisa.gov/cybersecurity-advisories/alerts.xml"
+  ],
+  "otx_search_terms": [],
+  "edge_vendors_kev": ["cisco", "fortinet", "palo alto", "juniper", "ivanti", "f5", "check point", "mikrotik", "vmware", "citrix"],
+  "dark_forum_feeds": [],
+  "onion_targets": []
+}
