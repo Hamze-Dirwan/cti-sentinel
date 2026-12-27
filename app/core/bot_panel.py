@@ -1,3 +1,20 @@
+import re as _re
+import time as _time
+
+
+def _safe_err(e) -> str:
+    return _re.sub(r"bot\d+:[A-Za-z0-9_-]+", "bot<REDACTED>", str(e))
+
+
+def _tg_post(url: str, **kwargs):
+    for attempt in range(2):
+        try:
+            return requests.post(url, **kwargs)
+        except Exception:
+            if attempt == 0 and "files" not in kwargs:
+                _time.sleep(1.5)
+                continue
+            raise
 import asyncio, html, os, re, time, requests
 
 S = "https" + "://"
@@ -75,7 +92,7 @@ def bot_send_dm(user_id: int, text: str, already_html: bool = False, reply_marku
     if reply_markup:
         payload["reply_markup"] = reply_markup
     try:
-        r = requests.post(_api("sendMessage"), json=payload, timeout=12)
+        r = _tg_post(_api("sendMessage"), json=payload, timeout=12)
         if r.status_code == 200 and r.json().get("ok"):
             return True, int(r.json()["result"]["message_id"])
     except Exception:
@@ -84,7 +101,7 @@ def bot_send_dm(user_id: int, text: str, already_html: bool = False, reply_marku
 
 def bot_edit_dm(user_id: int, msg_id: int, text: str) -> bool:
     try:
-        r = requests.post(_api("editMessageText"), json={"chat_id": user_id, "message_id": msg_id, "text": md_to_html(text), "parse_mode": "HTML", "disable_web_page_preview": True}, timeout=12)
+        r = _tg_post(_api("editMessageText"), json={"chat_id": user_id, "message_id": msg_id, "text": md_to_html(text), "parse_mode": "HTML", "disable_web_page_preview": True}, timeout=12)
         return r.status_code == 200 and r.json().get("ok")
     except Exception:
         return False
@@ -94,7 +111,7 @@ def bot_send_dm_file(user_id: int, filepath: str, caption: str) -> bool:
         return False
     try:
         with open(filepath, "rb") as f:
-            r = requests.post(_api("sendDocument"), data={"chat_id": user_id, "caption": md_to_html(caption)[:1000], "parse_mode": "HTML"}, files={"document": (os.path.basename(filepath), f)}, timeout=30)
+            r = _tg_post(_api("sendDocument"), data={"chat_id": user_id, "caption": md_to_html(caption)[:1000], "parse_mode": "HTML"}, files={"document": (os.path.basename(filepath), f)}, timeout=30)
         return r.status_code == 200 and r.json().get("ok")
     except Exception:
         return False
@@ -109,7 +126,7 @@ def send_group_launcher_card(topic_id: int = 1) -> int | None:
     if topic_id and topic_id > 1:
         payload["message_thread_id"] = topic_id
     try:
-        r = requests.post(_api("sendMessage"), json=payload, timeout=12)
+        r = _tg_post(_api("sendMessage"), json=payload, timeout=12)
         if r.status_code == 200 and r.json().get("ok"):
             return int(r.json()["result"]["message_id"])
     except Exception:
@@ -175,5 +192,5 @@ async def bot_callback_loop(tg_client):
         except asyncio.CancelledError:
             break
         except Exception as e:
-            print(f"[-] bot_callback_loop error: {e}")
+            print(f"[-] bot_callback_loop error: {_safe_err(e)}")
             await asyncio.sleep(5)

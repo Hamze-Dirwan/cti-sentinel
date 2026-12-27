@@ -84,7 +84,7 @@ def _fetch_rss_and_otx() -> list[dict]:
     if OTX_API_KEY:
         for q_term in (cfg.get("otx_search_terms") or []):
             try:
-                r = requests.get(f"{S}otx.alienvault.com/api/v1/search/pulses?q={q_term}&sort=-modified&limit=8", headers={"X-OTX-API-KEY": OTX_API_KEY}, timeout=20)
+                r = requests.get(f"{S}otx.alienvault.com/api/v1/search/pulses?q={q_term}&sort=-modified&limit=8", headers={"X-OTX-API-KEY": OTX_API_KEY, "User-Agent": "cti-sentinel/2.0", "Connection": "close"}, timeout=20)
                 if r.status_code != 200:
                     continue
                 for p in (r.json().get("results") or []):
@@ -95,7 +95,7 @@ def _fetch_rss_and_otx() -> list[dict]:
                     if _should_alert(doc):
                         alerts.append(doc)
             except Exception as e:
-                print(f"[-] OTX error ({q_term}): {e}")
+                print(f"[-] OTX error ({q_term}): {e}"); time.sleep(2.5)
 
     if THREATFOX_AUTH_KEY:
         try:

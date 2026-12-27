@@ -1,3 +1,8 @@
+import re as _re
+
+
+def _safe_err(e) -> str:
+    return _re.sub(r"bot\d+:[A-Za-z0-9_-]+", "bot<REDACTED>", str(e))
 import asyncio, os, socket, time
 from datetime import datetime, timedelta, timezone
 import requests
