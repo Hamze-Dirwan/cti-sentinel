@@ -11,23 +11,23 @@ A self-hosted, Dockerized **Cyber Threat Intelligence (CTI)** engine that monito
 ```mermaid
 flowchart LR
     subgraph Collectors["Multi-Lane Collectors"]
-        TG["Telegram Listener\n(Real-time + 4-Lang OCR +\nSafe XLSX/CSV/ZIP Peek)"]
-        DF["Dark Web & Forums\n(Tor SOCKS5 Parallel +\nDead-Host Cooldown)"]
-        BGP["RIPEstat BGP / RPKI\n(ASN, Prefix Hijack,\nDNS-to-ASN Shifts)"]
-        OSINT["OSINT & Phishing\n(Ransomware, CISA KEV,\ncrt.sh, urlscan, Hudson Rock,\nOpenPhish, OTX, IODA)"]
+        TG["Telegram Listener<br/>(Real-time + 4-Lang OCR +<br/>Safe XLSX/CSV/ZIP Peek)"]
+        DF["Dark Web & Forums<br/>(Tor SOCKS5 Parallel +<br/>Dead-Host Cooldown)"]
+        BGP["RIPEstat BGP / RPKI<br/>(ASN, Prefix Hijack,<br/>DNS-to-ASN Shifts)"]
+        OSINT["OSINT & Phishing<br/>(Ransomware, CISA KEV,<br/>crt.sh, urlscan, Hudson Rock,<br/>OpenPhish, OTX, IODA)"]
     end
 
     subgraph Engine["Triage & Enrichment Pipeline"]
-        NORM["CTI Refang & Normalizer\n([.] / hxxp / Unicode)"]
-        LLM["Local Ollama LLM\n(Structured JSON Triage +\nDeterministic Guardrails)"]
-        DEDUPE["SQLite Dedupe &\n36h Incident Memory"]
+        NORM["CTI Refang & Normalizer<br/>([.] / hxxp / Unicode)"]
+        LLM["Local Ollama LLM<br/>(Structured JSON Triage +<br/>Deterministic Guardrails)"]
+        DEDUPE["SQLite Dedupe &<br/>36h Incident Memory"]
     end
 
     subgraph Storage["Storage & Delivery"]
-        OS["OpenSearch +\nDashboards"]
-        VAULT["Telegram Alert Topics\n(Primary / Sector / IOCs)"]
-        BOT["Private DM Bot Panel\n(/scan, /search, /watch,\n/brief, /iocs)"]
-        SIEM["Daily SIEM Pack\n(CSV, Blocklists & CDB ZIP)"]
+        OS["OpenSearch +<br/>Dashboards"]
+        VAULT["Telegram Alert Topics<br/>(Primary / Sector / IOCs)"]
+        BOT["Private DM Bot Panel<br/>(/scan, /search, /watch,<br/>/brief, /iocs)"]
+        SIEM["Daily SIEM Pack<br/>(CSV, Blocklists & CDB ZIP)"]
     end
 
     TG --> NORM
@@ -81,8 +81,8 @@ docker compose run --rm cti-engine python auth_setup.py
 ```bash
 docker compose up -d --build
 ```
-* **OpenSearch API:** `[http://127.0.0.1:9200](http://127.0.0.1:9200)`
-* **OpenSearch Dashboards:** `[http://127.0.0.1:5601](http://127.0.0.1:5601)`
+* **OpenSearch API:** `http://127.0.0.1:9200`
+* **OpenSearch Dashboards:** `http://127.0.0.1:5601`
 * **Telegram Control Panel:** Message your bot privately and send `/menu` (or type `/panel` in your alert group).
 
 ---
