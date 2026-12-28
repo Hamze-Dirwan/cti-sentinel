@@ -241,6 +241,17 @@ async def _process_message(client, message, chat, allow_ocr: bool = True):
     if fwd_name and fwd_name.lower() not in text.lower():
         text = f"[Forwarded from: {fwd_name}]\n{text}" if text else f"[Forwarded from: {fwd_name}]"
 
+    post_author = (getattr(message, "post_author", None) or "").strip()
+    chat_title = (getattr(chat, "title", None) or "").strip()
+    _generic_ch = ("news", "leak", "cyber", "intel", "cti", "vault", "alert", "breach", "forum", "dark", "channel", "group", "monitor", "test", "security", "threat")
+    actor_hints = []
+    if chat_title and not any(w in chat_title.lower() for w in _generic_ch) and chat_title.lower() not in text.lower():
+        actor_hints.append(f"Channel: {chat_title}")
+    if post_author and post_author.lower() not in text.lower():
+        actor_hints.append(f"Author: {post_author}")
+    if actor_hints:
+        text = f"[Source {' | '.join(actor_hints)}]\n{text}" if text else f"[Source {' | '.join(actor_hints)}]"
+
     msg_url = f"https://t.me/{chat.username}/{message.id}" if getattr(chat, "username", None) else f"chat:{message.chat_id}/{message.id}"
     is_leak_doc = _is_leak_file(filename)
     size_str = _format_size(int(getattr(getattr(message, "document", None), "size", 0) or 0)) if filename else ""

@@ -37,6 +37,10 @@ BENIGN_DOMAINS = {
     "bleepingcomputer.com", "thehackernews.com", "therecord.media", "darkreading.com",
     "cisa.gov", "crt.sh", "hudsonrock.com", "otx.alienvault.com", "bazaar.abuse.ch",
     "urlhaus.abuse.ch", "threatfox.abuse.ch", "wikipedia.org", "reddit.com", "example.com",
+    "gmail.com", "googlemail.com", "yahoo.com", "hotmail.com", "outlook.com", "live.com",
+    "icloud.com", "proton.me", "protonmail.com", "mail.ru", "yandex.ru",
+    "pastebin.com", "ghostbin.com", "rentry.co", "mega.nz", "mediafire.com",
+    "drive.google.com", "dropbox.com", "discord.gg", "discord.com",
 }
 FILE_EXTS = {
     ".lnk", ".hta", ".exe", ".dll", ".zip", ".rar", ".7z", ".pdf", ".doc", ".docx",
@@ -60,7 +64,7 @@ def _extract_hashtag_actor(text: str) -> str:
     return "Unknown"
 
 def _is_benign_host(val: str) -> bool:
-    v = val.lower().lstrip("www.")
+    v = val.lower().removeprefix("www.")
     if os.path.splitext(v)[1] in FILE_EXTS:
         return True
     return any(v == b or v.endswith("." + b) for b in BENIGN_DOMAINS)
